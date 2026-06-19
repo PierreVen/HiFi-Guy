@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Details | The HiFi Guy</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="../css/style.css">
     <style>
         .product-detail-hero {
@@ -301,7 +301,7 @@
                     
                     <div class="product-actions">
                         <a href="https://wa.me/27836781607?text=Hi%20The%20Hifi%20Guy!%20I'm%20interested%20in%20the%20Reference%20Bookshelf%20Speakers" 
-                           class="btn btn-whatsapp" target="_blank">
+                           class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-whatsapp"></i> Inquire on WhatsApp
                         </a>
                         <a href="../index.html#contact" class="btn btn-secondary">
@@ -394,7 +394,7 @@
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/27836781607?text=Hi%20The%20Hifi%20Guy!%20I%20have%20a%20question%20about%20your%20products." class="floating-whatsapp" target="_blank">
+    <a href="https://wa.me/27836781607?text=Hi%20The%20Hifi%20Guy!%20I%20have%20a%20question%20about%20your%20products." class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -418,9 +418,7 @@
         // Get product details from URL parameters
         const urlParams = new URLSearchParams(window.location.search);
         const productId = urlParams.get('product');
-        
-        // In a real application, you would fetch product data based on productId
-        // For now, we'll use the static content
+        const safeProductId = productId ? productId.replace(/[^a-zA-Z0-9_-]/g, '') : null;
     </script>
 </body>
 </html>
