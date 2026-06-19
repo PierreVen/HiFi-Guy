@@ -4,8 +4,8 @@
     --secondary: #d4af37;
     --accent: #333333;
     --light: #f8f8f8;
-    --text: #333333;
-    --text-light: #777777;
+    --text: #e0e0e0;
+    --text-light: #b0b0b0;
     --whatsapp: #25D366;
 }
 
@@ -178,6 +178,7 @@ nav ul li a:hover {
 /* Products Section */
 .products {
     background-color: var(--primary);
+    color: var(--text);
 }
 
 .product-grid {
@@ -227,12 +228,13 @@ nav ul li a:hover {
 .product-info h3 {
     font-size: 1.3rem;
     margin-bottom: 10px;
+    color: #333333;
 }
 
 .product-info p {
     font-size: 0.95rem;
     margin-bottom: 15px;
-    color: var(--text-light);
+    color: #777777;
 }
 
 .product-price {
@@ -245,6 +247,17 @@ nav ul li a:hover {
 /* About Section */
 .about {
     background-color: #f8f8f8;
+    color: #333333;
+}
+
+.about h2,
+.about h3,
+.about h4 {
+    color: #333333;
+}
+
+.about p {
+    color: #777777;
 }
 
 .about-content {
@@ -282,6 +295,17 @@ nav ul li a:hover {
 /* Contact Section */
 .contact {
     background-color: white;
+    color: #333333;
+}
+
+.contact h2,
+.contact h3,
+.contact h4 {
+    color: #333333;
+}
+
+.contact p {
+    color: #777777;
 }
 
 .contact-container {
