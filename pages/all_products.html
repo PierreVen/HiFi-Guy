@@ -322,7 +322,15 @@
             button.addEventListener('click', function(e) {
                 e.preventDefault();
                 const targetId = this.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
+                if (!targetId) return;
+
+                let targetSection = null;
+                try {
+                    targetSection = document.querySelector(targetId);
+                } catch (err) {
+                    console.warn('Invalid selector for category scroll:', targetId);
+                    return;
+                }
                 
                 if (targetSection) {
                     window.scrollTo({
@@ -338,6 +346,8 @@
             const sections = document.querySelectorAll('.category-section');
             const categoryButtons = document.querySelectorAll('.category-btn');
             
+            if (sections.length === 0 || categoryButtons.length === 0) return;
+            
             let currentSection = '';
             
             sections.forEach(section => {
@@ -345,13 +355,16 @@
                 const sectionHeight = section.clientHeight;
                 
                 if (pageYOffset >= (sectionTop - 150)) {
-                    currentSection = section.getAttribute('id');
+                    const id = section.getAttribute('id');
+                    if (id) {
+                        currentSection = id;
+                    }
                 }
             });
             
             categoryButtons.forEach(button => {
                 button.classList.remove('active');
-                if (button.getAttribute('href') === `#${currentSection}`) {
+                if (currentSection && button.getAttribute('href') === `#${currentSection}`) {
                     button.classList.add('active');
                 }
             });

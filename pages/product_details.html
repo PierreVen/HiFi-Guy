@@ -404,23 +404,31 @@
         const mainImage = document.getElementById('mainImage');
         const thumbnails = document.querySelectorAll('.product-thumbnail');
         
-        thumbnails.forEach(thumb => {
-            thumb.addEventListener('click', function() {
-                // Update main image
-                mainImage.src = this.src;
-                
-                // Update active thumbnail
-                thumbnails.forEach(t => t.classList.remove('active'));
-                this.classList.add('active');
+        if (mainImage && thumbnails.length > 0) {
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', function() {
+                    // Update main image
+                    mainImage.src = this.src;
+                    mainImage.onerror = function() {
+                        console.warn('Failed to load gallery image:', mainImage.src);
+                    };
+                    
+                    // Update active thumbnail
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
             });
-        });
+        } else if (!mainImage) {
+            console.warn('Product gallery: #mainImage element not found');
+        }
 
         // Get product details from URL parameters
         const urlParams = new URLSearchParams(window.location.search);
         const productId = urlParams.get('product');
         
-        // In a real application, you would fetch product data based on productId
-        // For now, we'll use the static content
+        if (!productId) {
+            console.warn('No product ID found in URL parameters');
+        }
     </script>
 </body>
 </html>
