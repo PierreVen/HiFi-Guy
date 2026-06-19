@@ -6,54 +6,16 @@
     <title>Amplifiers | The HiFi Guy</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
     <style>
-        /* Additional styles for amps page */
-        .products-hero {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            text-align: center;
-            padding: 150px 0 80px;
-            margin-top: 80px;
-        }
-
-        .products-hero h1 {
-            color: white;
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-
-        .products-hero p {
-            color: #e0e0e0;
-            font-size: 1.2rem;
-        }
-
         .category-section {
-            padding: 80px 0;
             background-color: white;
         }
     </style>
 </head>
 <body>
     <!-- Header -->
-    <header>
-        <div class="container header-container">
-            <a href="../index.html" class="logo">The <span>Hifi</span> Guy</a>
-            <nav>
-                <div class="mobile-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <ul>
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="all-products.html">Products</a></li>
-                    <li><a href="amps.html" class="active">Amplifiers</a></li>
-                    <li><a href="../index.html#about">About</a></li>
-                    <li><a href="../index.html#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <div data-component="header"></div>
 
     <!-- Hero Section -->
     <section class="products-hero" id="home">
@@ -181,46 +143,22 @@
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>The Hifi Guy</h3>
-                    <p>Your trusted source for premium audio equipment and expert advice on all things high-fidelity.</p>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Product Categories</h3>
-                    <ul class="footer-links">
-                        <li><a href="all-products.html#speakers">Speakers</a></li>
-                        <li><a href="all-products.html#headphones">Headphones</a></li>
-                        <li><a href="all-products.html#turntables">Turntables</a></li>
-                        <li><a href="amps.html">Amplifiers</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="all-products.html">Products</a></li>
-                        <li><a href="../index.html#about">About</a></li>
-                        <li><a href="../index.html#contact">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="copyright">
-                <p>&copy; 2023 The Hifi Guy. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <div data-component="footer"></div>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/27836781607?text=Hi%20The%20Hifi%20Guy!%20I%20have%20a%20question%20about%20your%20amplifiers." class="floating-whatsapp" target="_blank">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <div data-component="whatsapp-float"></div>
 
+    <script src="../js/components.js"></script>
     <script src="../js/script.js"></script>
+    <script>
+        HifiComponents.renderHeader({
+            activeLink: 'products',
+            extraNavItems: [
+                { href: 'amps.html', label: 'Amplifiers', id: 'amplifiers', insertAfter: 'products' }
+            ]
+        });
+        HifiComponents.renderFooter();
+        HifiComponents.renderWhatsAppButton({ message: 'Hi The Hifi Guy! I have a question about your amplifiers.' });
+    </script>
 </body>
 </html>
