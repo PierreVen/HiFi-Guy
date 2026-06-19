@@ -1,7 +1,13 @@
 // Mobile Menu Toggle
-document.querySelector('.mobile-menu').addEventListener('click', function() {
-    document.querySelector('nav ul').classList.toggle('active');
-});
+const mobileMenuBtn = document.querySelector('.mobile-menu');
+if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', function() {
+        const navUl = document.querySelector('nav ul');
+        if (navUl) {
+            navUl.classList.toggle('active');
+        }
+    });
+}
 
 // Smooth Scrolling for Navigation Links
 document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
@@ -9,9 +15,15 @@ document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
         e.preventDefault();
         
         const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
+        if (!targetId || targetId === '#') return;
         
-        const targetElement = document.querySelector(targetId);
+        let targetElement = null;
+        try {
+            targetElement = document.querySelector(targetId);
+        } catch (err) {
+            console.warn('Invalid selector for smooth scroll target:', targetId);
+            return;
+        }
         
         if (targetElement) {
             window.scrollTo({
@@ -21,7 +33,10 @@ document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
         }
         
         // Close mobile menu after clicking a link
-        document.querySelector('nav ul').classList.remove('active');
+        const navUl = document.querySelector('nav ul');
+        if (navUl) {
+            navUl.classList.remove('active');
+        }
     });
 });
 
@@ -37,13 +52,16 @@ window.addEventListener('scroll', function() {
         const sectionHeight = section.clientHeight;
         
         if (pageYOffset >= (sectionTop - 100)) {
-            current = section.getAttribute('id');
+            const id = section.getAttribute('id');
+            if (id) {
+                current = id;
+            }
         }
     });
     
     navLinks.forEach(link => {
         link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
+        if (current && link.getAttribute('href') === `#${current}`) {
             link.classList.add('active');
         }
     });
@@ -64,7 +82,23 @@ document.addEventListener('click', function(event) {
     const mobileMenu = document.querySelector('.mobile-menu');
     const navUl = document.querySelector('nav ul');
     
+    if (!nav || !mobileMenu || !navUl) return;
+    
     if (!nav.contains(event.target) && !mobileMenu.contains(event.target)) {
         navUl.classList.remove('active');
     }
+});
+
+// Global image error handling - show placeholder and log failed loads
+document.querySelectorAll('img').forEach(function(img) {
+    img.addEventListener('error', function() {
+        if (!this.dataset.errorHandled) {
+            this.dataset.errorHandled = 'true';
+            this.alt = this.alt || 'Image unavailable';
+            this.style.backgroundColor = '#f0f0f0';
+            this.style.display = 'flex';
+            this.style.minHeight = '200px';
+            console.warn('Failed to load image:', this.src);
+        }
+    });
 });
