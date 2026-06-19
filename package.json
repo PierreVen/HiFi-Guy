@@ -1,0 +1,13 @@
+{
+  "name": "hifi-guy",
+  "version": "1.0.0",
+  "description": "HiFi Systems reseller",
+  "scripts": {
+    "test": "jest --coverage",
+    "test:watch": "jest --watch"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}
