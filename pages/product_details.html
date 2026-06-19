@@ -6,32 +6,12 @@
     <title>Product Details | The HiFi Guy</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
     <style>
         .product-detail-hero {
             padding: 120px 0 60px;
             margin-top: 80px;
             background: #f8f8f8;
-        }
-
-        .breadcrumb {
-            background: #f8f8f8;
-            padding: 20px 0;
-        }
-
-        .breadcrumb-links {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.9rem;
-        }
-
-        .breadcrumb-links a {
-            color: #777;
-            text-decoration: none;
-        }
-
-        .breadcrumb-links a:hover {
-            color: #d4af37;
         }
 
         .product-detail-content {
@@ -72,7 +52,7 @@
             opacity: 1;
         }
 
-        .product-info {
+        .product-detail-hero .product-info {
             padding: 30px;
         }
 
@@ -82,7 +62,7 @@
             color: #333;
         }
 
-        .product-price {
+        .product-detail-hero .product-price {
             font-size: 2rem;
             color: #d4af37;
             font-weight: 700;
@@ -142,7 +122,7 @@
         }
 
         .product-features li:before {
-            content: '✓';
+            content: '\2713';
             position: absolute;
             left: 0;
             color: #d4af37;
@@ -182,7 +162,7 @@
                 flex-direction: column;
             }
 
-            .product-info {
+            .product-detail-hero .product-info {
                 padding: 15px;
             }
 
@@ -194,22 +174,7 @@
 </head>
 <body>
     <!-- Header -->
-    <header>
-        <div class="container header-container">
-            <a href="../index.html" class="logo">The <span>Hifi</span> Guy</a>
-            <nav>
-                <div class="mobile-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <ul>
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="all-products.html">Products</a></li>
-                    <li><a href="../index.html#about">About</a></li>
-                    <li><a href="../index.html#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <div data-component="header"></div>
 
     <!-- Breadcrumb -->
     <div class="breadcrumb">
@@ -217,7 +182,7 @@
             <div class="breadcrumb-links">
                 <a href="../index.html">Home</a>
                 <span>></span>
-                <a href="all-products.html">Products</a>
+                <a href="all_products.html">Products</a>
                 <span>></span>
                 <a href="speakers.html">Speakers</a>
                 <span>></span>
@@ -358,69 +323,29 @@
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>The Hifi Guy</h3>
-                    <p>Your trusted source for premium audio equipment and expert advice on all things high-fidelity.</p>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Product Categories</h3>
-                    <ul class="footer-links">
-                        <li><a href="speakers.html">Speakers</a></li>
-                        <li><a href="all-products.html#headphones">Headphones</a></li>
-                        <li><a href="all-products.html#turntables">Turntables</a></li>
-                        <li><a href="amps.html">Amplifiers</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="all-products.html">Products</a></li>
-                        <li><a href="../index.html#about">About</a></li>
-                        <li><a href="../index.html#contact">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="copyright">
-                <p>&copy; 2023 The Hifi Guy. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <div data-component="footer"></div>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/27836781607?text=Hi%20The%20Hifi%20Guy!%20I%20have%20a%20question%20about%20your%20products." class="floating-whatsapp" target="_blank">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <div data-component="whatsapp-float"></div>
 
+    <script src="../js/components.js"></script>
     <script src="../js/script.js"></script>
     <script>
+        HifiComponents.renderHeader({ activeLink: 'products' });
+        HifiComponents.renderFooter();
+        HifiComponents.renderWhatsAppButton();
+
         // Product gallery functionality
         const mainImage = document.getElementById('mainImage');
         const thumbnails = document.querySelectorAll('.product-thumbnail');
         
         thumbnails.forEach(thumb => {
             thumb.addEventListener('click', function() {
-                // Update main image
                 mainImage.src = this.src;
-                
-                // Update active thumbnail
                 thumbnails.forEach(t => t.classList.remove('active'));
                 this.classList.add('active');
             });
         });
-
-        // Get product details from URL parameters
-        const urlParams = new URLSearchParams(window.location.search);
-        const productId = urlParams.get('product');
-        
-        // In a real application, you would fetch product data based on productId
-        // For now, we'll use the static content
     </script>
 </body>
 </html>
